@@ -46,8 +46,7 @@ def _build_report(provider: str = "<img src=x onerror=alert(1)>") -> RegressionR
 def test_write_html_report_escapes_provider_and_impact_metadata(tmp_path: Path) -> None:
     report = _build_report()
     impact = ImpactRadiusReport(
-        baseline_run_id="base-1",
-        current_run_id="curr-1",
+        total_scenarios=1,
         current_git_sha="<script>",
         current_prompt_hash="<b>hash<",
         improved=0,
@@ -63,6 +62,8 @@ def test_write_html_report_escapes_provider_and_impact_metadata(tmp_path: Path) 
             ScenarioImpact(
                 scenario_id="s1",
                 classification="UNCHANGED",
+                current_status="PASS",
+                output_changed=False,
                 details="ok",
                 latency_delta_ms=0.0,
             )
